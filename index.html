@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#06130e">
+  <meta name="description" content="Джунглі Ралі — 3D-гонка джунглями: обери героя, машину та здібність, виграй гонку на 6 пілотів і зароби до $55 за раунд.">
+  <title>Джунглі Ралі — 3D-гонка</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306120d'/%3E%3Cpath d='M12 42c10-3 13-13 22-14 7-1 10 3 17-3-1 9-6 13-14 14-7 1-11 8-26 8 5-4 7-5 1-5z' fill='%23d8ff5f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="gl" aria-label="3D-сцена гри Джунглі Ралі"></canvas>
+    <div class="fx-vignette" aria-hidden="true"></div>
+    <div class="fx-grain" aria-hidden="true"></div>
+
+    <!-- ============ LANDING ============ -->
+    <section id="landing" class="layer">
+      <header class="landing-bar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M9 34c8-2 10-10 17-11 5-1 8 2 13-2-1 7-5 10-11 11-5 1-8 6-19 6 4-3 5-4 0-4z" fill="currentColor"/><path d="M27 22c0-9 7-14 14-14 0 8-5 14-14 14z" fill="currentColor" opacity=".65"/><circle cx="16" cy="41" r="2" fill="currentColor"/><circle cx="24" cy="43" r="2" fill="currentColor"/><circle cx="32" cy="41" r="2" fill="currentColor"/></svg>
+          </span>
+          <div class="brand-text"><b>ДЖУНГЛІ</b><span>РАЛІ</span></div>
+        </div>
+        <div class="landing-bar-right">
+          <span class="season-tag">СЕЗОН 01 · ОСТРІВ МАКАО</span>
+          <button class="icon-btn sound-btn" data-sound aria-label="Увімкнути або вимкнути звук">
+            <svg class="ico-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg>
+            <svg class="ico-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm15.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="landing-content">
+        <span class="eyebrow"><i></i> 3D-ГОНКА ДЖУНГЛЯМИ</span>
+        <h1 class="landing-title">ДЖУНГЛІ<br><em>РАЛІ</em></h1>
+        <p class="landing-lead">Обери героя, машину та здібність — і виграй гонку на шість пілотів крізь вологу сельву, ліани та мокрий ґрунт.</p>
+        <div class="landing-actions">
+          <button id="play-btn" class="cta cta-big" aria-label="Play">
+            <span>Грати</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="landing-facts">
+            <span><b>6</b> пілотів</span><span><b>2</b> кола</span><span><b>$10–55</b> за раунд</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="landing-foot">
+        <span>ОБЕРИ КОМПЛЕКТ · СІДАЙ ЗА КЕРМО · ЗАРОБЛЯЙ НА ЛІ-ЛІ</span>
+        <span class="scroll-cue">ЛУСКАЙ УНИЗ ДО СТАРТУ <i></i></span>
+      </footer>
+    </section>
+
+    <!-- ============ SELECTION ============ -->
+    <section id="select-ui" class="layer hidden">
+      <header class="topbar">
+        <div class="brand brand-small">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M9 34c8-2 10-10 17-11 5-1 8 2 13-2-1 7-5 10-11 11-5 1-8 6-19 6 4-3 5-4 0-4z" fill="currentColor"/><path d="M27 22c0-9 7-14 14-14 0 8-5 14-14 14z" fill="currentColor" opacity=".65"/><circle cx="16" cy="41" r="2" fill="currentColor"/><circle cx="24" cy="43" r="2" fill="currentColor"/><circle cx="32" cy="41" r="2" fill="currentColor"/></svg>
+          </span>
+          <div class="brand-text"><b>ДЖУНГЛІ</b><span>РАЛІ</span></div>
+        </div>
+        <ol class="steps" id="steps" aria-label="Кроки підготовки">
+          <li data-step="0"><i>1</i><span>Герой</span></li>
+          <li data-step="1"><i>2</i><span>Машина</span></li>
+          <li data-step="2"><i>3</i><span>Додаткове</span></li>
+          <li data-step="3" class="race-step"><i>4</i><span>Гонка</span></li>
+        </ol>
+        <div class="top-actions">
+          <div class="wallet" title="Твій гаманець. Гонки приносять від $10 до $55.">
+            <span>ГАМАНЕЦЬ</span>
+            <b id="wallet-amount">$455</b>
+          </div>
+          <button class="icon-btn sound-btn" data-sound aria-label="Увімкнути або вимкнути звук">
+            <svg class="ico-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg>
+            <svg class="ico-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm15.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="showcase-meta" id="showcase-meta">
+        <span class="meta-index" id="meta-index">01 / 02</span>
+        <div class="meta-line"></div>
+        <b id="meta-name">Ron</b>
+        <span id="meta-role">Майстер риби</span>
+      </div>
+
+      <section class="panel" aria-live="polite">
+        <div class="panel-top">
+          <div class="panel-copy">
+            <span class="kicker" id="stage-kicker">КРОК 1 З 3 · ПІЛОТ</span>
+            <h1 id="stage-title">Обери героя</h1>
+            <p id="stage-desc">Двоє легенд джунглів — обери, хто поведе тебе до фінішу.</p>
+          </div>
+          <div class="stats" id="stats"></div>
+          <button id="primary-btn" class="cta">
+            <span id="primary-label">Далі</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="cards" id="cards" role="listbox" aria-label="Варіанти вибору"></div>
+        <div class="panel-foot">
+          <span id="panel-hint">Клікай на картку або гортай стрілками ← →</span>
+          <span class="panel-count" id="panel-count">01 / 02</span>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ RACE HUD ============ -->
+    <section id="race-ui" class="layer hidden">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="hud-pos"><span>МІСЦЕ</span><div><b id="hud-pos">6</b><small>/6</small></div></div>
+          <div class="hud-lap" id="hud-lap">КОЛО 1 / 2</div>
+        </div>
+        <div class="hud-center">
+          <div class="hud-timer" id="hud-timer">00:00.0</div>
+          <div class="hud-sub"><span id="hud-best">Найкраще коло: —</span><span class="hud-dot">•</span><span id="hud-track">СЕЛЬВА · 2 КОЛА</span></div>
+        </div>
+        <div class="hud-right">
+          <div class="minimap-card"><canvas id="minimap" width="360" height="360"></canvas><span class="minimap-label">МАРШРУТ</span></div>
+          <div class="hud-wallet"><span>★</span><b id="hud-wallet">$455</b></div>
+
+        </div>
+      </div>
+
+      <aside class="tower" id="tower" aria-label="Позиції пілотів"></aside>
+
+      <div class="speedo" aria-label="Спідометр">
+        <svg viewBox="0 0 220 190" aria-hidden="true">
+          <defs>
+            <linearGradient id="speedGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#d8ff5f"/><stop offset="0.55" stop-color="#ffd05a"/><stop offset="1" stop-color="#ff6b4a"/>
+            </linearGradient>
+          </defs>
+          <path class="dial-bg" d="M 36 148 A 82 82 0 1 1 184 148" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="13" stroke-linecap="round"/>
+          <path id="dial-arc" d="M 36 148 A 82 82 0 1 1 184 148" fill="none" stroke="url(#speedGrad)" stroke-width="13" stroke-linecap="round" stroke-dasharray="386" stroke-dashoffset="386"/>
+          <g id="dial-ticks"></g>
+        </svg>
+        <div class="speedo-read"><b id="speed-num">0</b><span>км/год</span></div>
+        <div class="nitro-bar"><span>НІТРО</span><div><i id="nitro-fill"></i></div></div>
+      </div>
+
+      <div class="controls">
+        <div class="steer-pad">
+          <button class="ctrl steer" data-control="left" aria-label="Руль ліворуч">
+            <svg viewBox="0 0 24 24"><path d="M15.5 4.5 7 12l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>РУЛЬ</span>
+          </button>
+          <button class="ctrl steer" data-control="right" aria-label="Руль праворуч">
+            <svg viewBox="0 0 24 24"><path d="M8.5 4.5 17 12l-8.5 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>РУЛЬ</span>
+          </button>
+        </div>
+        <div class="pedals">
+          <button class="ctrl nitro-btn" data-control="nitro" aria-label="Нітро">
+            <svg viewBox="0 0 24 24"><path d="M13.2 2 5.5 13.2h5.2L9.8 22l8.2-12.2h-5.4L13.2 2z" fill="currentColor"/></svg>
+            <span>НІТРО</span>
+          </button>
+          <div class="pedal-pair">
+            <button class="ctrl brake" data-control="brake" aria-label="Тормоз">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9.5v5M12 9.5v5M15 9.5v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span>ТОРМОЗ</span>
+            </button>
+            <button class="ctrl gas" data-control="gas" aria-label="Газ">
+              <svg viewBox="0 0 24 24"><path d="M12 3c3.6 4.6 5.5 7.5 5.5 10.3A5.5 5.5 0 0 1 12 18.8a5.5 5.5 0 0 1-5.5-5.5C6.5 10.5 8.4 7.6 12 3z" fill="currentColor"/><path d="M12 21v-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span>ГАЗ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="race-banner" id="race-banner"></div>
+      <div class="countdown" id="countdown"><span id="countdown-text"></span></div>
+      <div class="race-tools">
+        <button class="tool-btn" id="reset-btn" aria-label="Повернутися на трасу" title="На трасу (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5A8 8 0 1 1 4.6 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="tool-btn pause-btn" id="pause-btn" aria-label="Пауза" title="Пауза (Esc)"><i></i><i></i></button>
+      </div>
+    </section>
+
+    <!-- ============ PAUSE ============ -->
+    <div id="pause" class="modal hidden">
+      <div class="modal-card">
+        <span class="kicker">ПАУЗА</span>
+        <h2>Дух перепочинку</h2>
+        <p>Гонка зупинена. Можеш повернутися на трасу або змінити комплект у гаражі.</p>
+        <button class="cta" id="resume-btn"><span>Продовжити</span><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ghost-btn" id="pause-exit-btn">Вийти в гараж</button>
+      </div>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <section id="results" class="layer hidden">
+      <div class="results-card">
+        <div class="res-head">
+          <span class="kicker">ФІНІШ · ДЖУНГЛІ РАЛІ</span>
+          <h1 id="res-title">1 МІСЦЕ</h1>
+          <p id="res-sub">Ти залишив позаду всю зграю!</p>
+        </div>
+        <div class="res-grid">
+          <div class="res-table" id="res-table"></div>
+          <aside class="prize">
+            <span class="kicker">НАГОРОДА ЗА РАУНД</span>
+            <div class="prize-total"><span>+</span><b id="res-prize">$55</b></div>
+            <ul id="res-breakdown"></ul>
+            <div class="balance"><span>Гаманець</span><b id="res-balance">$510</b></div>
+            <button class="cta" id="next-race-btn"><span>Наступний раунд</span><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="ghost-btn gold" id="lili-buy-btn" hidden>Відкрити Лі-Лі · $500</button>
+            <button class="ghost-btn" id="garage-btn">Змінити комплект</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="loading"><div class="loader"><i></i><i></i><i></i><span>ЗАВАНТАЖУЄМО ДЖУНГЛІ…</span></div></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
